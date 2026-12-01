@@ -471,6 +471,56 @@ a {
     }
 }
 
+/* Login */
+.login {
+    max-width: 420px;
+    margin: 0 auto;
+    background: var(--cor-superficie);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    padding: 32px;
+}
+
+.login h1 {
+    font-size: 1.8rem;
+    margin-bottom: 4px;
+}
+
+.login__intro {
+    color: var(--cor-texto-suave);
+    margin-bottom: 24px;
+}
+
+.login__formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.login__enviar {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.login__rodape {
+    margin-top: 20px;
+    text-align: center;
+    color: var(--cor-texto-suave);
+}
+
+.login__rodape a {
+    color: var(--cor-primaria);
+    font-weight: 600;
+}
+
+@media (max-width: 860px) {
+    .login {
+        padding: 20px;
+    }
+}
+
 /* Financiamento */
 .secao {
     scroll-margin-top: 80px;
