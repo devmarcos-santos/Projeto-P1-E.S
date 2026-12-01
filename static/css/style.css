@@ -893,3 +893,67 @@ a {
   background-color: #2b6cb0;
   color: #ffffff;
 }
+
+/* Filtros de imóveis */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  background: var(--cor-superficie);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 20px;
+  margin-bottom: 28px;
+}
+
+.filtros__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.filtros__campo label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.filtros__campo select {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  width: 100%;
+}
+
+.filtros__campo select:focus {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 1px;
+  border-color: var(--cor-primaria);
+}
+
+.filtros__acoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filtros__acoes button {
+  border: none;
+  cursor: pointer;
+  padding: 11px 20px;
+}
+
+@media (max-width: 860px) {
+  .filtros__acoes {
+    width: 100%;
+  }
+
+  .filtros__acoes button {
+    flex: 1;
+  }
+}
