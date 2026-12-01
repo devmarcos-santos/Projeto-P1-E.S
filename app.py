@@ -162,6 +162,10 @@ def enviar_dados():
   flash("Imóvel publicado com sucesso!", "sucesso")
   return redirect(url_for("detalhes_imovel", id_imovel=novo_id))
 
+@app.route("/login")
+def login():
+  return render_template("login.html")
+
 @app.route("/financiamento")
 def financiamento():
   return render_template("financiamento.html")
