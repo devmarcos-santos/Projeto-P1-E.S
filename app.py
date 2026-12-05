@@ -4,6 +4,7 @@ from datetime import datetime
 from threading import Lock
 
 from flask import Flask, flash, abort, redirect, render_template, request, url_for
+from werkzeug.security import generate_password_hash
 
 app = Flask(__name__)
 # A sessão do Flask (usada pelas mensagens flash) precisa de uma chave secreta.
@@ -11,8 +12,10 @@ app.secret_key = os.environ.get("SECRET_KEY", "chave-de-desenvolvimento")
 
 CSV_IMOVEIS = os.path.join(app.root_path, "data", "imoveis.csv")
 CSV_CONTATOS = os.path.join(app.root_path, "data", "contatos.csv")
+ARQ_USUARIOS = os.path.join(app.root_path, "data", "usuarios.csv")
 CAMPOS_CONTATO = ["data", "imovel_id", "nome", "email", "telefone", "mensagem"]
-# Evita que dois envios ao mesmo tempo escrevam no CSV de contatos juntos.
+CAMPOS_USUARIO = ["id", "data", "nome", "email", "telefone", "senha_hash"]
+# Evita que dois envios ao mesmo tempo escrevam nos arquivos CSV juntos.
 trava_csv = Lock()
 CAMPOS_IMOVEL = ["id", "titulo", "tipo", "bairro", "cidade", "preco",
                  "quartos", "banheiros", "area", "imagem", "destaque"]
@@ -247,6 +250,98 @@ def erro_interno(erro):
     mensagem="Ocorreu um erro inesperado. Tente novamente em alguns instantes.",
   ), 500
 
+# Cadastro de usuário
+def limpar(texto):
+  """Impede que o Excel execute fórmulas digitadas pelo usuário."""
+  texto = texto.strip()
+  if texto and texto[0] in "=+-@":
+    texto = "'" + texto
+  return texto
+
+
+def carregar_usuarios():
+  if not os.path.exists(ARQ_USUARIOS):
+    return []
+  with open(ARQ_USUARIOS, newline="", encoding="utf-8-sig") as f:
+    return list(csv.DictReader(f))
+
+
+def buscar_usuario_por_email(email):
+  email = email.strip().lower()
+  for usuario in carregar_usuarios():
+    if usuario["email"] == email:
+      return usuario
+  return None
+
+
+def salvar_usuario(nome, email, telefone, senha):
+  """Grava o usuário no CSV. Retorna o usuário salvo, ou None se o e-mail já existe."""
+  email = email.strip().lower()
+
+  with trava_csv:
+    usuarios = carregar_usuarios()
+
+    if any(u["email"] == email for u in usuarios):
+      return None
+
+    novo_id = max((int(u["id"]) for u in usuarios), default=0) + 1
+    usuario = {
+      "id": novo_id,
+      "data": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+      "nome": limpar(nome),
+      "email": email,
+      "telefone": limpar(telefone),
+      "senha_hash": generate_password_hash(senha),
+    }
+
+    arquivo_novo = not os.path.exists(ARQ_USUARIOS)
+    os.makedirs(os.path.dirname(ARQ_USUARIOS), exist_ok=True)
+    with open(ARQ_USUARIOS, "a", newline="", encoding="utf-8-sig") as f:
+      writer = csv.DictWriter(f, fieldnames=CAMPOS_USUARIO)
+      if arquivo_novo:
+        writer.writeheader()
+      writer.writerow(usuario)
+
+    return usuario
+
+
+@app.route("/cadastro", methods=["GET", "POST"])
+def cadastrar_usuario():
+  if request.method == "GET":
+    return render_template("cadastro_usuario.html")
+
+  if request.form.get("site"):  # honeypot
+    flash("Não foi possível enviar o formulário.", "erro")
+    return render_template("cadastro_usuario.html"), 400
+
+  nome = request.form.get("nome", "").strip()[:100]
+  email = request.form.get("email", "").strip().lower()[:150]
+  telefone = request.form.get("telefone", "").strip()[:20]
+  senha = request.form.get("senha", "")
+  confirmar = request.form.get("confirmar_senha", "")
+
+  erro = None
+  if not nome:
+    erro = "Informe seu nome."
+  elif "@" not in email:
+    erro = "Informe um e-mail válido."
+  elif len(senha) < 8:
+    erro = "A senha precisa ter no mínimo 8 caracteres."
+  elif senha != confirmar:
+    erro = "As senhas não coincidem."
+  elif not request.form.get("aceite_lgpd"):
+    erro = "É necessário aceitar o termo de uso dos dados."
+
+  if erro:
+    flash(erro, "erro")
+    return render_template("cadastro_usuario.html"), 400
+
+  if salvar_usuario(nome, email, telefone, senha) is None:
+    flash("Este e-mail já está cadastrado.", "erro")
+    return render_template("cadastro_usuario.html"), 400
+
+  flash("Conta criada com sucesso! Faça login.", "sucesso")
+  return redirect(url_for("login"))
 
 if __name__ == "__main__":
   app.run(debug=True)

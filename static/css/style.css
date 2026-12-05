@@ -1007,3 +1007,29 @@ a {
     flex: 1;
   }
 }
+/* Cadastro de usuário  */
+.campo__ajuda {
+    font-size: 0.8rem;
+    color: var(--cor-texto-suave);
+}
+
+.cadastro__lgpd {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--cor-texto-suave);
+    cursor: pointer;
+}
+
+.cadastro__lgpd input {
+    margin-top: 4px;
+}
+
+/* Honeypot anti-spam */
+.hp {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+    pointer-events: none;
+}
