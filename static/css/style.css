@@ -471,6 +471,56 @@ a {
     }
 }
 
+/* Login */
+.login {
+    max-width: 420px;
+    margin: 0 auto;
+    background: var(--cor-superficie);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    padding: 32px;
+}
+
+.login h1 {
+    font-size: 1.8rem;
+    margin-bottom: 4px;
+}
+
+.login__intro {
+    color: var(--cor-texto-suave);
+    margin-bottom: 24px;
+}
+
+.login__formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.login__enviar {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.login__rodape {
+    margin-top: 20px;
+    text-align: center;
+    color: var(--cor-texto-suave);
+}
+
+.login__rodape a {
+    color: var(--cor-primaria);
+    font-weight: 600;
+}
+
+@media (max-width: 860px) {
+    .login {
+        padding: 20px;
+    }
+}
+
 /* Financiamento */
 .secao {
     scroll-margin-top: 80px;
@@ -892,4 +942,94 @@ a {
 .botao-detalhes:hover {
   background-color: #2b6cb0;
   color: #ffffff;
+}
+
+/* Filtros de imóveis */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  background: var(--cor-superficie);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 20px;
+  margin-bottom: 28px;
+}
+
+.filtros__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.filtros__campo label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.filtros__campo select {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  width: 100%;
+}
+
+.filtros__campo select:focus {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 1px;
+  border-color: var(--cor-primaria);
+}
+
+.filtros__acoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filtros__acoes button {
+  border: none;
+  cursor: pointer;
+  padding: 11px 20px;
+}
+
+@media (max-width: 860px) {
+  .filtros__acoes {
+    width: 100%;
+  }
+
+  .filtros__acoes button {
+    flex: 1;
+  }
+}
+/* Cadastro de usuário  */
+.campo__ajuda {
+    font-size: 0.8rem;
+    color: var(--cor-texto-suave);
+}
+
+.cadastro__lgpd {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--cor-texto-suave);
+    cursor: pointer;
+}
+
+.cadastro__lgpd input {
+    margin-top: 4px;
+}
+
+/* Honeypot anti-spam */
+.hp {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+    pointer-events: none;
 }
