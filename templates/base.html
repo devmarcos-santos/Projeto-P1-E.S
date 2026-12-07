@@ -20,8 +20,12 @@
                 <a href="{{ url_for('cadastrar_imovel') }}">Publicar</a>
             </nav>
             <div class="topo__acoes">
-                <a href="/login" class="botao botao--texto">Entrar</a>
+                {% if session.get("usuario") %}
+                <a href="/logout" class="botao botao--texto">Sair</a>
+                {% else %}
+                <a href="{{ url_for('login') }}" class="botao botao--texto">Entrar</a>
                 <a href="/cadastro" class="botao botao--primario">Cadastrar</a>
+                {% endif %}
             </div>
         </div>
     </header>

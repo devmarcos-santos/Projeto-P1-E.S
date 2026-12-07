@@ -9,6 +9,43 @@
     <p>Encontre as melhores oportunidades selecionadas para você</p>
   </header>
 
+  <form class="filtros" method="GET" action="{{ url_for('listar_imoveis') }}" aria-label="Filtrar imóveis">
+    <div class="filtros__campo">
+      <label for="filtro-tipo">Tipo</label>
+      <select id="filtro-tipo" name="tipo">
+        <option value="">Todos</option>
+        {% for tipo in ["Apartamento", "Casa", "Cobertura", "Studio"] %}
+        <option value="{{ tipo }}" {% if request.args.get('tipo') == tipo %}selected{% endif %}>{{ tipo }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="filtros__campo">
+      <label for="filtro-quartos">Quartos</label>
+      <select id="filtro-quartos" name="quartos">
+        <option value="">Qualquer</option>
+        {% for numero in ["1", "2", "3", "4"] %}
+        <option value="{{ numero }}" {% if request.args.get('quartos') == numero %}selected{% endif %}>{{ numero }}+</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="filtros__campo">
+      <label for="filtro-banheiros">Banheiros</label>
+      <select id="filtro-banheiros" name="banheiros">
+        <option value="">Qualquer</option>
+        {% for numero in ["1", "2", "3"] %}
+        <option value="{{ numero }}" {% if request.args.get('banheiros') == numero %}selected{% endif %}>{{ numero }}+</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="filtros__acoes">
+      <button type="submit" class="botao botao--primario">Filtrar</button>
+      <a href="{{ url_for('listar_imoveis') }}" class="botao botao--texto">Limpar</a>
+    </div>
+  </form>
+
   {% if imoveis %}
   <div class="imoveis-grid">
     {% for imovel in imoveis %}
