@@ -4,8 +4,8 @@ from datetime import datetime
 from threading import Lock
 import re
 
-from flask import Flask, flash, abort, redirect, render_template, request, url_for
-from werkzeug.security import generate_password_hash
+from flask import Flask, flash, abort, redirect, render_template, request, session, url_for
+from werkzeug.security import check_password_hash, generate_password_hash
 
 app = Flask(__name__)
 # A sessão do Flask (usada pelas mensagens flash) precisa de uma chave secreta.
@@ -165,10 +165,55 @@ def enviar_dados():
 
   flash("Imóvel publicado com sucesso!", "sucesso")
   return redirect(url_for("detalhes_imovel", id_imovel=novo_id))
+# login
+def validar_login(form):
+  """Valida o formato dos campos. Lista vazia = pode tentar autenticar."""
+  erros = []
 
-@app.route("/login")
+  email = form.get("email", "").strip().lower()
+  senha = form.get("senha", "")
+
+  if not email:
+    erros.append("Informe seu e-mail.")
+  elif not REGEX_EMAIL.match(email) or len(email) > 150:
+    erros.append("Informe um e-mail válido.")
+
+  if not senha:
+    erros.append("Informe sua senha.")
+  elif len(senha) > 128:
+    erros.append("Senha inválida.")
+
+  return erros
+
+#rota login
+@app.route("/login", methods=["GET", "POST"])
 def login():
-  return render_template("login.html")
+  if request.method == "GET":
+    return render_template("login.html")
+
+  erros = validar_login(request.form)
+  if erros:
+    for erro in erros:
+      flash(erro, "erro")
+    return render_template("login.html"), 400
+
+  email = request.form.get("email", "").strip().lower()
+  senha = request.form.get("senha", "")
+
+  usuario = buscar_usuario_por_email(email)
+
+  # Mensagem única: não revela se o e-mail existe ou se foi a senha que errou.
+  if usuario is None or not check_password_hash(usuario["senha_hash"], senha):
+    flash("E-mail ou senha incorretos.", "erro")
+    return render_template("login.html"), 401
+
+  session.clear()
+  session["usuario"] = usuario["email"]
+  session["usuario_id"] = usuario["id"]
+  session["usuario_nome"] = usuario["nome"]
+
+  flash(f"Bem-vindo(a), {usuario['nome']}!", "sucesso")
+  return redirect(url_for("index"))
 
 @app.route("/financiamento")
 def financiamento():
