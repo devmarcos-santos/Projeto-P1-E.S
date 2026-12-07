@@ -4,8 +4,8 @@ from datetime import datetime
 from threading import Lock
 import re
 
-from flask import Flask, flash, abort, redirect, render_template, request, url_for
-from werkzeug.security import generate_password_hash
+from flask import Flask, flash, abort, redirect, render_template, request, session, url_for
+from werkzeug.security import check_password_hash, generate_password_hash
 
 app = Flask(__name__)
 # A sessão do Flask (usada pelas mensagens flash) precisa de uma chave secreta.
@@ -208,6 +208,7 @@ def login():
     return render_template("login.html"), 401
 
   session.clear()
+  session["usuario"] = usuario["email"]
   session["usuario_id"] = usuario["id"]
   session["usuario_nome"] = usuario["nome"]
 
