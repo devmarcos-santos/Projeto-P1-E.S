@@ -2,6 +2,7 @@ import csv
 import os
 from datetime import datetime
 from threading import Lock
+import re
 
 from flask import Flask, flash, abort, redirect, render_template, request, url_for
 from werkzeug.security import generate_password_hash
@@ -303,42 +304,80 @@ def salvar_usuario(nome, email, telefone, senha):
       writer.writerow(usuario)
 
     return usuario
+# Validação de usuário
+REGEX_EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
+
+def validar_usuario(form):
+  """Devolve uma lista de mensagens de erro. Lista vazia = tudo certo."""
+  erros = []
+
+  nome = form.get("nome", "").strip()
+  email = form.get("email", "").strip().lower()
+  telefone = re.sub(r"\D", "", form.get("telefone", ""))  # só os dígitos
+  senha = form.get("senha", "")
+  confirmar = form.get("confirmar_senha", "")
+
+  # Nome
+  if len(nome) < 3:
+    erros.append("O nome deve ter pelo menos 3 caracteres.")
+  elif len(nome) > 100:
+    erros.append("O nome deve ter no máximo 100 caracteres.")
+  elif not any(c.isalpha() for c in nome):
+    erros.append("O nome deve conter letras.")
+
+  # E-mail
+  if not REGEX_EMAIL.match(email):
+    erros.append("Informe um e-mail válido (exemplo: nome@email.com).")
+  elif len(email) > 150:
+    erros.append("O e-mail deve ter no máximo 150 caracteres.")
+
+  # Telefone (opcional): DDD + número = 10 ou 11 dígitos
+  if telefone and len(telefone) not in (10, 11):
+    erros.append("Informe o telefone com DDD (10 ou 11 números).")
+
+  # Senha
+  if len(senha) < 8:
+    erros.append("A senha precisa ter no mínimo 8 caracteres.")
+  elif len(senha) > 128:
+    erros.append("A senha deve ter no máximo 128 caracteres.")
+  elif not (any(c.isalpha() for c in senha) and any(c.isdigit() for c in senha)):
+    erros.append("A senha deve conter letras e números.")
+  elif senha.lower() == email:
+    erros.append("A senha não pode ser igual ao e-mail.")
+
+  if senha != confirmar:
+    erros.append("As senhas não coincidem.")
+
+  # Termo LGPD
+  if not form.get("aceite_lgpd"):
+    erros.append("É necessário aceitar o termo de uso dos dados.")
+
+  return erros
 
 @app.route("/cadastro", methods=["GET", "POST"])
 def cadastrar_usuario():
   if request.method == "GET":
-    return render_template("cadastro_usuario.html")
+    return render_template("cadastro_usuario.html", dados={})
 
   if request.form.get("site"):  # honeypot
     flash("Não foi possível enviar o formulário.", "erro")
-    return render_template("cadastro_usuario.html"), 400
+    return render_template("cadastro_usuario.html", dados={}), 400
 
-  nome = request.form.get("nome", "").strip()[:100]
-  email = request.form.get("email", "").strip().lower()[:150]
-  telefone = request.form.get("telefone", "").strip()[:20]
+  erros = validar_usuario(request.form)
+  if erros:
+    for erro in erros:
+      flash(erro, "erro")
+    return render_template("cadastro_usuario.html", dados=request.form), 400
+
+  nome = request.form.get("nome", "").strip()
+  email = request.form.get("email", "").strip().lower()
+  telefone = re.sub(r"\D", "", request.form.get("telefone", ""))
   senha = request.form.get("senha", "")
-  confirmar = request.form.get("confirmar_senha", "")
-
-  erro = None
-  if not nome:
-    erro = "Informe seu nome."
-  elif "@" not in email:
-    erro = "Informe um e-mail válido."
-  elif len(senha) < 8:
-    erro = "A senha precisa ter no mínimo 8 caracteres."
-  elif senha != confirmar:
-    erro = "As senhas não coincidem."
-  elif not request.form.get("aceite_lgpd"):
-    erro = "É necessário aceitar o termo de uso dos dados."
-
-  if erro:
-    flash(erro, "erro")
-    return render_template("cadastro_usuario.html"), 400
 
   if salvar_usuario(nome, email, telefone, senha) is None:
     flash("Este e-mail já está cadastrado.", "erro")
-    return render_template("cadastro_usuario.html"), 400
+    return render_template("cadastro_usuario.html", dados=request.form), 400
 
   flash("Conta criada com sucesso! Faça login.", "sucesso")
   return redirect(url_for("login"))
