@@ -256,7 +256,7 @@ def listar_imoveis():
   if ordem not in ORDENACOES_VALIDAS:
     ordem = ""  # valor desconhecido na URL é ignorado
 
-  imoveis = ordenar_imoveis(IMOVEIS, ordem)
+  imoveis = ordenar_imoveis(imoveis, ordem)
   return render_template("imoveis.html", imoveis=imoveis, ordem=ordem)
 
 @app.route("/imoveis/<id_imovel>")
