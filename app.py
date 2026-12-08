@@ -80,6 +80,23 @@ def buscar_imovel(id_imovel):
       return imovel
   return None
 
+def filtrar_imoveis(imoveis, filtros):
+  """Devolve só os imóveis que atendem aos filtros escolhidos."""
+  tipo = filtros.get("tipo", "").strip()
+  quartos = filtros.get("quartos", "").strip()
+  banheiros = filtros.get("banheiros", "").strip()
+
+  resultado = []
+  for imovel in imoveis:
+    if tipo and imovel["tipo"] != tipo:
+      continue
+    if quartos.isdigit() and int(imovel["quartos"]) < int(quartos):
+      continue
+    if banheiros.isdigit() and int(imovel["banheiros"]) < int(banheiros):
+      continue
+    resultado.append(imovel)
+  return resultado
+
 def salvar_foto(arquivo, id_imovel):
   """Salva a foto em static/images/imoveis e devolve o caminho para o CSV."""
   if arquivo is None or arquivo.filename == "":
@@ -295,7 +312,7 @@ def listar_imoveis():
     flash(ERRO_IMOVEIS, "erro")
 
   imoveis = list(IMOVEIS)
-#aqui serão os filtros (banheiros, quartos, preço, cidade, bairro)
+  imoveis = filtrar_imoveis(imoveis, request.args)
 
   ordem = request.args.get("ordenar", "")
   if ordem not in ORDENACOES_VALIDAS:
