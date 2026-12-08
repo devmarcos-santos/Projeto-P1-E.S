@@ -53,6 +53,27 @@ def carregar_destaques(imoveis, limite=4):
       destaques.append(imovel)
   return destaques
 
+ORDENACOES_VALIDAS = {"menor_preco", "maior_preco"}
+
+
+def preco_numerico(imovel):
+  """Converte o preço do CSV em número. Devolve None se não for válido."""
+  try:
+    return float(imovel.get("preco", ""))
+  except (TypeError, ValueError):
+    return None
+
+
+def ordenar_imoveis(imoveis, ordem):
+  """Ordena por preço. Imóveis sem preço válido vão sempre para o final."""
+  if ordem not in ORDENACOES_VALIDAS:
+    return list(imoveis)  # sem ordenação: mantém a ordem do CSV
+
+  com_preco = [i for i in imoveis if preco_numerico(i) is not None]
+  sem_preco = [i for i in imoveis if preco_numerico(i) is None]
+  com_preco.sort(key=preco_numerico, reverse=(ordem == "maior_preco"))
+  return com_preco + sem_preco
+
 def buscar_imovel(id_imovel):
   for imovel in IMOVEIS:
     if imovel["id"] == id_imovel:
@@ -272,7 +293,16 @@ def empreendimentos():
 def listar_imoveis():
   if ERRO_IMOVEIS:
     flash(ERRO_IMOVEIS, "erro")
-  return render_template("imoveis.html", imoveis=IMOVEIS)
+
+  imoveis = list(IMOVEIS)
+#aqui serão os filtros (banheiros, quartos, preço, cidade, bairro)
+
+  ordem = request.args.get("ordenar", "")
+  if ordem not in ORDENACOES_VALIDAS:
+    ordem = ""  # valor desconhecido na URL é ignorado
+
+  imoveis = ordenar_imoveis(imoveis, ordem)
+  return render_template("imoveis.html", imoveis=imoveis, ordem=ordem)
 
 @app.route("/imoveis/<id_imovel>")
 def detalhes_imovel(id_imovel):
