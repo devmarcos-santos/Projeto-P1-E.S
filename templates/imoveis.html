@@ -39,7 +39,14 @@
         {% endfor %}
       </select>
     </div>
-
+    <div class="filtros__campo">
+      <label for="filtro-ordenar">Ordenar por</label>
+      <select id="filtro-ordenar" name="ordenar">
+        <option value="">Padrão</option>
+        <option value="menor_preco" {% if request.args.get('ordenar') == 'menor_preco' %}selected{% endif %}>Menor preço</option>
+        <option value="maior_preco" {% if request.args.get('ordenar') == 'maior_preco' %}selected{% endif %}>Maior preço</option>
+      </select>
+    </div>
     <div class="filtros__acoes">
       <button type="submit" class="botao botao--primario">Filtrar</button>
       <a href="{{ url_for('listar_imoveis') }}" class="botao botao--texto">Limpar</a>

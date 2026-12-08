@@ -1,8 +1,10 @@
 import csv
 import os
-from datetime import datetime
+from datetime import datetime, timedelta
 from threading import Lock
 import re
+from functools import wraps
+from urllib.parse import urlparse
 
 from flask import Flask, flash, abort, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -10,6 +12,12 @@ from werkzeug.security import check_password_hash, generate_password_hash
 app = Flask(__name__)
 # A sessão do Flask (usada pelas mensagens flash) precisa de uma chave secreta.
 app.secret_key = os.environ.get("SECRET_KEY", "chave-de-desenvolvimento")
+app.config.update(
+  SESSION_COOKIE_HTTPONLY=True,     
+  SESSION_COOKIE_SAMESITE="Lax",     
+  # SESSION_COOKIE_SECURE=True,      
+  PERMANENT_SESSION_LIFETIME=timedelta(days=7),
+)
 
 CSV_IMOVEIS = os.path.join(app.root_path, "data", "imoveis.csv")
 CSV_CONTATOS = os.path.join(app.root_path, "data", "contatos.csv")
@@ -44,6 +52,27 @@ def carregar_destaques(imoveis, limite=4):
     if imovel.get("destaque", "").strip().lower() == "sim":
       destaques.append(imovel)
   return destaques
+
+ORDENACOES_VALIDAS = {"menor_preco", "maior_preco"}
+
+
+def preco_numerico(imovel):
+  """Converte o preço do CSV em número. Devolve None se não for válido."""
+  try:
+    return float(imovel.get("preco", ""))
+  except (TypeError, ValueError):
+    return None
+
+
+def ordenar_imoveis(imoveis, ordem):
+  """Ordena por preço. Imóveis sem preço válido vão sempre para o final."""
+  if ordem not in ORDENACOES_VALIDAS:
+    return list(imoveis)  # sem ordenação: mantém a ordem do CSV
+
+  com_preco = [i for i in imoveis if preco_numerico(i) is not None]
+  sem_preco = [i for i in imoveis if preco_numerico(i) is None]
+  com_preco.sort(key=preco_numerico, reverse=(ordem == "maior_preco"))
+  return com_preco + sem_preco
 
 def buscar_imovel(id_imovel):
   for imovel in IMOVEIS:
@@ -117,7 +146,16 @@ def formatar_reais(valor):
   except (TypeError, ValueError):
     return "Preço sob consulta"
   return f"R$ {numero}"
-
+#login obrigatório
+def login_obrigatorio(rota):
+  """Decorador: manda para o login quem não estiver autenticado."""
+  @wraps(rota)
+  def protegida(*args, **kwargs):
+    if "usuario_id" not in session:
+      flash("Faça login para acessar esta página.", "erro")
+      return redirect(url_for("login", next=request.path))
+    return rota(*args, **kwargs)
+  return protegida
 # Rotas
 @app.route("/")
 def index():
@@ -184,10 +222,38 @@ def validar_login(form):
     erros.append("Senha inválida.")
 
   return erros
+#autentificação de usuário
+def usuario_logado():
+  """Devolve o usuário da sessão, ou None."""
+  usuario_id = session.get("usuario_id")
+  if usuario_id is None:
+    return None
+  for usuario in carregar_usuarios():
+    if str(usuario["id"]) == str(usuario_id):
+      return usuario
+  session.clear()  # o usuário não existe mais no CSV
+  return None
+
+def destino_seguro(url):
+  """Só aceita caminhos internos (/algo), nunca endereços de outros sites."""
+  if not url:
+    return url_for("index")
+  partes = urlparse(url)
+  if partes.netloc or partes.scheme or not url.startswith("/") or url.startswith("//"):
+    return url_for("index")
+  return url
+
+
+@app.context_processor
+def injetar_usuario():
+  """Deixa `usuario` disponível em todos os templates."""
+  return {"usuario": usuario_logado()}
 
 #rota login
 @app.route("/login", methods=["GET", "POST"])
 def login():
+  if "usuario_id" in session:
+    return redirect(url_for("index"))
   if request.method == "GET":
     return render_template("login.html")
 
@@ -208,12 +274,12 @@ def login():
     return render_template("login.html"), 401
 
   session.clear()
-  session["usuario"] = usuario["email"]
+  session.permanent = True
   session["usuario_id"] = usuario["id"]
   session["usuario_nome"] = usuario["nome"]
 
   flash(f"Bem-vindo(a), {usuario['nome']}!", "sucesso")
-  return redirect(url_for("index"))
+  return redirect(destino_seguro(request.args.get("next")))
 
 @app.route("/financiamento")
 def financiamento():
@@ -227,7 +293,16 @@ def empreendimentos():
 def listar_imoveis():
   if ERRO_IMOVEIS:
     flash(ERRO_IMOVEIS, "erro")
-  return render_template("imoveis.html", imoveis=IMOVEIS)
+
+  imoveis = list(IMOVEIS)
+#aqui serão os filtros (banheiros, quartos, preço, cidade, bairro)
+
+  ordem = request.args.get("ordenar", "")
+  if ordem not in ORDENACOES_VALIDAS:
+    ordem = ""  # valor desconhecido na URL é ignorado
+
+  imoveis = ordenar_imoveis(imoveis, ordem)
+  return render_template("imoveis.html", imoveis=imoveis, ordem=ordem)
 
 @app.route("/imoveis/<id_imovel>")
 def detalhes_imovel(id_imovel):
@@ -399,6 +474,12 @@ def validar_usuario(form):
     erros.append("É necessário aceitar o termo de uso dos dados.")
 
   return erros
+#Logout
+@app.route("/sair", methods=["POST"])
+def sair():
+  session.clear()
+  flash("Você saiu da sua conta.", "sucesso")
+  return redirect(url_for("index"))
 
 @app.route("/cadastro", methods=["GET", "POST"])
 def cadastrar_usuario():
