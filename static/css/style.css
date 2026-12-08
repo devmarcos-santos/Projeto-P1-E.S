@@ -1033,3 +1033,19 @@ a {
     opacity: 0;
     pointer-events: none;
 }
+/* Usuário logado no cabeçalho */
+.topo__acoes {
+    align-items: center;
+}
+
+.form-inline {
+    margin: 0;
+}
+
+.form-inline button {
+    background: none;
+    border: none;
+    color: inherit;
+    font-family: inherit;
+    cursor: pointer;
+}
