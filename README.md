@@ -2,13 +2,21 @@
 
 Aplicação web de uma imobiliária, desenvolvida no projeto interdisciplinar do 1º período de Engenharia de Software (Programação Web 1, Introdução à Programação e Introdução à Engenharia de Software — 2026.2).
 
-O site permite visualizar imóveis em destaque e, nas próximas entregas, cadastrar, listar, filtrar e ver detalhes de imóveis, além de contatar o anunciante.
+## Funcionalidades
+
+- Página inicial com imóveis em destaque
+- Listagem de imóveis com filtros (tipo, quartos, banheiros) e ordenação por preço
+- Página de detalhes do imóvel, com tabela de características
+- Contato com o anunciante (mensagem salva em CSV)
+- Cadastro de usuário, login e logout (senha guardada com hash)
+- Publicação de imóvel com foto (somente para usuários logados)
+- Páginas de financiamento e empreendimentos
 
 ## Tecnologias
 
 - Python 3 e Flask
-- HTML5, CSS3 e templates Jinja2
-- Persistência em arquivo CSV
+- HTML5, CSS3 e templates Jinja2 (todas as páginas herdam de `base.html`)
+- Persistência em arquivos CSV
 - Git, GitHub e GitHub Projects
 
 ## Como executar
@@ -25,21 +33,48 @@ Depois, acesse http://127.0.0.1:5000 no navegador.
 
 ## Estrutura
 
+O projeto segue o padrão MVC, como no diagrama de arquitetura:
+
 ```
 projeto/
-├── app.py              # aplicação Flask (rotas, leitura do CSV, filtros)
+├── app.py                  # cria o app Flask, configura a sessão e registra as rotas
+├── rotas/                  # Controller: recebem as requisições e devolvem as páginas
+│   ├── paginas.py          #   início, financiamento, empreendimentos e páginas de erro
+│   ├── imoveis.py          #   listagem, detalhes e publicação de imóveis
+│   ├── usuarios.py         #   cadastro, login e logout
+│   └── contatos.py         #   contato com o anunciante
+├── modelos/                # Model: regras e leitura/gravação dos CSVs
+│   ├── arquivos.py         #   caminhos dos arquivos de dados
+│   ├── imoveis.py          #   gestão de imóveis
+│   ├── buscas.py           #   gestão de buscas (filtros e ordenação)
+│   ├── imagens.py          #   gestão de imagens (fotos dos imóveis)
+│   ├── usuarios.py         #   gestão de usuários
+│   ├── autenticacao.py     #   gestão de autenticação (login e sessão)
+│   └── contatos.py         #   gestão de contatos
+├── templates/              # View: páginas HTML (Jinja2)
+├── static/                 # View: CSS e imagens
 ├── data/
-│   └── imoveis.csv     # dados dos imóveis
-├── static/
-│   ├── css/style.css
-│   └── images/logo.svg
-├── templates/
-│   ├── base.html       # layout comum (cabeçalho, navegação, mensagens, rodapé)
-│   ├── index.html      # página inicial
-│   └── erro.html       # páginas de erro
+│   └── imoveis.csv         # imóveis (lido quando a aplicação inicia)
+├── diagramas/              # diagramas de casos de uso e de arquitetura
 ├── requirements.txt
 └── README.md
 ```
+
+Os arquivos `data/usuarios.csv` e `data/contatos.csv` são criados automaticamente quando o primeiro usuário se cadastra ou a primeira mensagem é enviada.
+
+## Diagramas
+
+### Casos de uso
+
+![Diagrama de casos de uso](diagramas/casos-de-uso.png)
+
+Arquivo editável: [diagramas/casos-de-uso.svg](diagramas/casos-de-uso.svg)
+
+### Arquitetura (cliente, servidor Flask e armazenamento CSV)
+
+![Diagrama de arquitetura](diagramas/arquitetura.png)
+
+Arquivo editável: [diagramas/arquitetura.svg](diagramas/arquitetura.svg)
 
 ## Gestão do projeto
 
@@ -47,7 +82,6 @@ projeto/
 - Fluxo de branches: `main` (estável), `develop` (integração) e `feature/nome-da-feature`
 - Commits no padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/)
 
-## Diagramas
+## Créditos das imagens
 
-- Casos de uso (draw.io): _a adicionar_
-- Arquitetura (cliente, servidor Flask, armazenamento CSV): _a adicionar na entrega final_
+As fotos dos imóveis de exemplo são do [Unsplash](https://unsplash.com) e usadas sob a [Licença Unsplash](https://unsplash.com/license).
