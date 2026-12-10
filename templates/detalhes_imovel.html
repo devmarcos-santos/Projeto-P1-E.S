@@ -64,45 +64,42 @@
             </tr>
         </tbody>
     </table>
-</section>
-<!--botão_contatoo-->
-<section>
-<div>
-        <aside class="card-contato">
-            <h2>Tenho interesse</h2>
-            <p class="card-sub">Fale com o vendedor sobre este imóvel.</p>
 
-  <form action="{{ url_for('enviar_contato') }}" method="POST" id="form-contato">
-    <input type="hidden" name="imovel_id" id="imovel_id" value="{{ imovel.id }}">
+    <aside class="card-contato" id="contato">
+        <h2>Tenho interesse</h2>
+        <p class="card-sub">Fale com o vendedor sobre este imóvel.</p>
 
-    <div class="campo">
-      <label for="nome">Nome</label>
-      <input type="text" id="nome" name="nome" required>
-    </div>
+        <form action="{{ url_for('enviar_contato') }}" method="POST" id="form-contato">
+            <input type="hidden" name="imovel_id" id="imovel_id" value="{{ imovel.id }}">
 
-    <div class="campo">
-      <label for="email">E-mail</label>
-      <input type="email" id="email" name="email" required>
-    </div>
+            <div class="campo">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" name="nome" required>
+            </div>
 
-    <div class="campo">
-      <label for="telefone">Telefone / WhatsApp</label>
-      <input type="tel" id="telefone" name="telefone">
-    </div>
+            <div class="campo">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" required>
+            </div>
 
-    <div class="campo">
-      <label for="mensagem">Mensagem</label>
-      <textarea id="mensagem" name="mensagem" rows="4"></textarea>
-    </div>
+            <div class="campo">
+                <label for="telefone">Telefone / WhatsApp</label>
+                <input type="tel" id="telefone" name="telefone">
+            </div>
 
-    <label class="lgpd">
-      <input type="checkbox" required>
-      <span>Concordo com o uso dos meus dados para contato (LGPD).</span>
-    </label>
+            <div class="campo">
+                <label for="mensagem">Mensagem</label>
+                <textarea id="mensagem" name="mensagem" rows="4"></textarea>
+            </div>
 
-    <button type="submit" class="btn-enviar">Enviar mensagem</button>
-</form>
-</div>
+            <label class="lgpd">
+                <input type="checkbox" required>
+                <span>Concordo com o uso dos meus dados para contato (LGPD).</span>
+            </label>
+
+            <button type="submit" class="btn-enviar">Enviar mensagem</button>
+        </form>
+    </aside>
 </section>
 
 {% endblock %}
