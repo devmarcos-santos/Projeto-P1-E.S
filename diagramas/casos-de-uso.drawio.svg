@@ -1,0 +1,113 @@
+<svg content='&lt;mxfile host="app.diagrams.net"&gt;&lt;diagram id="casos-de-uso" name="Casos de uso"&gt;&lt;mxGraphModel dx="1400" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="1000" math="0" shadow="0"&gt;&lt;root&gt;&lt;mxCell id="0"/&gt;&lt;mxCell id="1" parent="0"/&gt;&lt;mxCell id="titulo" value="Diagrama de Casos de Uso – Imobiliária P1" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;" vertex="1" parent="1"&gt;&lt;mxGeometry x="220" y="10" width="660" height="40" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="sistema" value="Sistema Imobiliária P1" style="rounded=1;arcSize=1;whiteSpace=wrap;html=1;fillColor=#fafcfe;strokeColor=#1f5f8b;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=16;spacingTop=8;fontSize=16;fontStyle=1;fontColor=#1f5f8b;" vertex="1" parent="1"&gt;&lt;mxGeometry x="360" y="60" width="520" height="920" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="ator_nao_aut" value="Usuário não&amp;lt;br&amp;gt;autenticado" style="shape=umlActor;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;spacingRight=8;html=1;outlineConnect=0;fontSize=15;fontStyle=1;" vertex="1" parent="1"&gt;&lt;mxGeometry x="200" y="330" width="60" height="110" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="ator_aut" value="Usuário&amp;lt;br&amp;gt;autenticado" style="shape=umlActor;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;spacingRight=8;html=1;outlineConnect=0;fontSize=15;fontStyle=1;" vertex="1" parent="1"&gt;&lt;mxGeometry x="200" y="800" width="60" height="110" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="uc_n0" value="UC 1 – Visualizar homepage" style="ellipse;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;fillColor=#eef4fa;strokeColor=#1f5f8b;fontSize=14;" vertex="1" parent="1"&gt;&lt;mxGeometry x="420" y="97" width="380" height="56" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="as_n0" style="endArrow=none;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="ator_nao_aut" target="uc_n0"&gt;&lt;mxGeometry relative="1" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="uc_n1" value="UC 2 – Cadastrar-se no site" style="ellipse;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;fillColor=#eef4fa;strokeColor=#1f5f8b;fontSize=14;" vertex="1" parent="1"&gt;&lt;mxGeometry x="420" y="163" width="380" height="56" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="as_n1" style="endArrow=none;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="ator_nao_aut" target="uc_n1"&gt;&lt;mxGeometry relative="1" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="uc_n2" value="UC 3 – Fazer login" style="ellipse;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;fillColor=#eef4fa;strokeColor=#1f5f8b;fontSize=14;" vertex="1" parent="1"&gt;&lt;mxGeometry x="420" y="229" width="380" height="56" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="as_n2" style="endArrow=none;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="ator_nao_aut" target="uc_n2"&gt;&lt;mxGeometry relative="1" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="uc_n3" value="UC 12 – Acessar listagem de imóveis" style="ellipse;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;fillColor=#eef4fa;strokeColor=#1f5f8b;fontSize=14;" vertex="1" parent="1"&gt;&lt;mxGeometry x="420" y="295" width="380" height="56" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="as_n3" style="endArrow=none;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="ator_nao_aut" target="uc_n3"&gt;&lt;mxGeometry relative="1" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="uc_n4" value="UC 7 – Filtrar características de imóveis" style="ellipse;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;fillColor=#eef4fa;strokeColor=#1f5f8b;fontSize=14;" vertex="1" parent="1"&gt;&lt;mxGeometry x="420" y="361" width="380" height="56" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="as_n4" style="endArrow=none;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="ator_nao_aut" target="uc_n4"&gt;&lt;mxGeometry relative="1" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="uc_n5" value="UC 8 – Ordenar imóveis pelo preço" style="ellipse;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;fillColor=#eef4fa;strokeColor=#1f5f8b;fontSize=14;" vertex="1" parent="1"&gt;&lt;mxGeometry x="420" y="427" width="380" height="56" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="as_n5" style="endArrow=none;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="ator_nao_aut" target="uc_n5"&gt;&lt;mxGeometry relative="1" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="uc_n6" value="UC 6 – Visualizar detalhes do imóvel" style="ellipse;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;fillColor=#eef4fa;strokeColor=#1f5f8b;fontSize=14;" vertex="1" parent="1"&gt;&lt;mxGeometry x="420" y="493" width="380" height="56" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="as_n6" style="endArrow=none;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="ator_nao_aut" target="uc_n6"&gt;&lt;mxGeometry relative="1" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="uc_n7" value="UC 10 – Ver informações de financiamento" style="ellipse;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;fillColor=#eef4fa;strokeColor=#1f5f8b;fontSize=14;" vertex="1" parent="1"&gt;&lt;mxGeometry x="420" y="559" width="380" height="56" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="as_n7" style="endArrow=none;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="ator_nao_aut" target="uc_n7"&gt;&lt;mxGeometry relative="1" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="uc_n8" value="UC 11 – Ver empreendimentos" style="ellipse;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;fillColor=#eef4fa;strokeColor=#1f5f8b;fontSize=14;" vertex="1" parent="1"&gt;&lt;mxGeometry x="420" y="625" width="380" height="56" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="as_n8" style="endArrow=none;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="ator_nao_aut" target="uc_n8"&gt;&lt;mxGeometry relative="1" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="uc_a0" value="UC 5 – Cadastrar imóveis" style="ellipse;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;fillColor=#eef4fa;strokeColor=#1f5f8b;fontSize=14;" vertex="1" parent="1"&gt;&lt;mxGeometry x="420" y="762" width="380" height="56" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="as_a0" style="endArrow=none;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="ator_aut" target="uc_a0"&gt;&lt;mxGeometry relative="1" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="uc_a1" value="UC 9 – Contatar o anunciante" style="ellipse;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;fillColor=#eef4fa;strokeColor=#1f5f8b;fontSize=14;" vertex="1" parent="1"&gt;&lt;mxGeometry x="420" y="832" width="380" height="56" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="as_a1" style="endArrow=none;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="ator_aut" target="uc_a1"&gt;&lt;mxGeometry relative="1" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="uc_a2" value="UC 4 – Fazer logout" style="ellipse;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;fillColor=#eef4fa;strokeColor=#1f5f8b;fontSize=14;" vertex="1" parent="1"&gt;&lt;mxGeometry x="420" y="902" width="380" height="56" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="as_a2" style="endArrow=none;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="ator_aut" target="uc_a2"&gt;&lt;mxGeometry relative="1" as="geometry"/&gt;&lt;/mxCell&gt;&lt;mxCell id="generalizacao" style="endArrow=block;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;endFill=0;endSize=14;html=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1" source="ator_aut" target="ator_nao_aut"&gt;&lt;mxGeometry relative="1" as="geometry"/&gt;&lt;/mxCell&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;&lt;/diagram&gt;&lt;/mxfile&gt;' xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 1400 1000" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="heranca" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="16" markerHeight="16" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#fff" stroke="#333" stroke-width="1.2"/>
+    </marker>
+    <style>
+      .uc { fill: #eef4fa; stroke: #1f5f8b; stroke-width: 1.6; }
+      .uc-txt { font-size: 15px; fill: #1a202c; text-anchor: middle; dominant-baseline: middle; }
+      .ator { fill: none; stroke: #222; stroke-width: 2.2; stroke-linecap: round; }
+      .ator-txt { font-size: 16px; font-weight: 600; fill: #222; text-anchor: middle; }
+      .assoc { stroke: #333; stroke-width: 1.3; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="1000" fill="#fff"/>
+
+  <!-- Título -->
+  <text x="700" y="34" text-anchor="middle" font-size="24" font-weight="700" fill="#1a202c">Diagrama de Casos de Uso – Imobiliária P1</text>
+
+  <!-- Fronteira do sistema -->
+  <rect x="360" y="60" width="1010" height="920" fill="#fafcfe" stroke="#1f5f8b" stroke-width="2" rx="6"/>
+  <text x="380" y="88" font-size="17" font-weight="700" fill="#1f5f8b">Sistema Imobiliária P1</text>
+
+  <!-- Ator: usuário não autenticado -->
+  <g transform="translate(150,389)">
+    <circle class="ator" cx="0" cy="-52" r="18"/>
+    <line class="ator" x1="0" y1="-34" x2="0" y2="12"/>
+    <line class="ator" x1="-28" y1="-18" x2="28" y2="-18"/>
+    <line class="ator" x1="0" y1="12" x2="-22" y2="48"/>
+    <line class="ator" x1="0" y1="12" x2="22" y2="48"/>
+  </g>
+  <text class="ator-txt" x="150" y="461">Usuário não</text>
+  <text class="ator-txt" x="150" y="481">autenticado</text>
+
+  <!-- Ator: usuário autenticado -->
+  <g transform="translate(150,860)">
+    <circle class="ator" cx="0" cy="-52" r="18"/>
+    <line class="ator" x1="0" y1="-34" x2="0" y2="12"/>
+    <line class="ator" x1="-28" y1="-18" x2="28" y2="-18"/>
+    <line class="ator" x1="0" y1="12" x2="-22" y2="48"/>
+    <line class="ator" x1="0" y1="12" x2="22" y2="48"/>
+  </g>
+  <text class="ator-txt" x="150" y="932">Usuário</text>
+  <text class="ator-txt" x="150" y="952">autenticado</text>
+
+  <!-- Generalização: autenticado herda de não autenticado -->
+  <line x1="150" y1="788" x2="150" y2="491" stroke="#333" stroke-width="1.5" marker-end="url(#heranca)"/>
+
+  <!-- Associações do usuário não autenticado -->
+  <line class="assoc" x1="182" y1="371" x2="420" y2="125"/>
+  <line class="assoc" x1="182" y1="371" x2="420" y2="191"/>
+  <line class="assoc" x1="182" y1="371" x2="420" y2="257"/>
+  <line class="assoc" x1="182" y1="371" x2="420" y2="323"/>
+  <line class="assoc" x1="182" y1="371" x2="420" y2="389"/>
+  <line class="assoc" x1="182" y1="371" x2="420" y2="455"/>
+  <line class="assoc" x1="182" y1="371" x2="420" y2="521"/>
+  <line class="assoc" x1="182" y1="371" x2="420" y2="587"/>
+  <line class="assoc" x1="182" y1="371" x2="420" y2="653"/>
+
+  <!-- Associações do usuário autenticado -->
+  <line class="assoc" x1="182" y1="842" x2="420" y2="790"/>
+  <line class="assoc" x1="182" y1="842" x2="420" y2="860"/>
+  <line class="assoc" x1="182" y1="842" x2="420" y2="930"/>
+
+  <!-- Casos de uso do usuário não autenticado -->
+  <ellipse class="uc" cx="610" cy="125" rx="190" ry="28"/>
+  <text class="uc-txt" x="610" y="125">UC 1 – Visualizar homepage</text>
+
+  <ellipse class="uc" cx="610" cy="191" rx="190" ry="28"/>
+  <text class="uc-txt" x="610" y="191">UC 2 – Cadastrar-se no site</text>
+
+  <ellipse class="uc" cx="610" cy="257" rx="190" ry="28"/>
+  <text class="uc-txt" x="610" y="257">UC 3 – Fazer login</text>
+
+  <ellipse class="uc" cx="610" cy="323" rx="190" ry="28"/>
+  <text class="uc-txt" x="610" y="323">UC 12 – Acessar listagem de imóveis</text>
+
+  <ellipse class="uc" cx="610" cy="389" rx="190" ry="28"/>
+  <text class="uc-txt" x="610" y="389">UC 7 – Filtrar características de imóveis</text>
+
+  <ellipse class="uc" cx="610" cy="455" rx="190" ry="28"/>
+  <text class="uc-txt" x="610" y="455">UC 8 – Ordenar imóveis pelo preço</text>
+
+  <ellipse class="uc" cx="610" cy="521" rx="190" ry="28"/>
+  <text class="uc-txt" x="610" y="521">UC 6 – Visualizar detalhes do imóvel</text>
+
+  <ellipse class="uc" cx="610" cy="587" rx="190" ry="28"/>
+  <text class="uc-txt" x="610" y="587">UC 10 – Ver informações de financiamento</text>
+
+  <ellipse class="uc" cx="610" cy="653" rx="190" ry="28"/>
+  <text class="uc-txt" x="610" y="653">UC 11 – Ver empreendimentos</text>
+
+  <!-- Casos de uso do usuário autenticado -->
+  <ellipse class="uc" cx="610" cy="790" rx="190" ry="28"/>
+  <text class="uc-txt" x="610" y="790">UC 5 – Cadastrar imóveis</text>
+
+  <ellipse class="uc" cx="610" cy="860" rx="190" ry="28"/>
+  <text class="uc-txt" x="610" y="860">UC 9 – Contatar o anunciante</text>
+
+  <ellipse class="uc" cx="610" cy="930" rx="190" ry="28"/>
+  <text class="uc-txt" x="610" y="930">UC 4 – Fazer logout</text>
+
+  <!-- Legenda -->
+  <g transform="translate(940,820)">
+    <rect width="400" height="130" fill="#fff" stroke="#cbd5e0" rx="6"/>
+    <text x="16" y="28" font-size="15" font-weight="700" fill="#1a202c">Legenda</text>
+    <line x1="16" y1="58" x2="76" y2="58" class="assoc"/>
+    <text x="90" y="63" font-size="14" fill="#333">Associação (ator usa o caso de uso)</text>
+    <line x1="16" y1="100" x2="76" y2="100" stroke="#333" stroke-width="1.5" marker-end="url(#heranca)"/>
+    <text x="90" y="98" font-size="14" fill="#333">Generalização: o autenticado também</text>
+    <text x="90" y="116" font-size="14" fill="#333">faz tudo que o não autenticado faz</text>
+  </g>
+</svg>
