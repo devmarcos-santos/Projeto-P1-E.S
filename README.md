@@ -66,9 +66,9 @@ Os arquivos `data/usuarios.csv` e `data/contatos.csv` são criados automaticamen
 
 ### Casos de uso
 
-![Diagrama de casos de uso](diagramas/casos-de-uso.png)
+![Diagrama de casos de uso](diagramas/casos-de-uso.drawio.svg)
 
-Arquivo editável no draw.io: [diagramas/casos-de-uso.drawio](diagramas/casos-de-uso.drawio) (abra em [app.diagrams.net](https://app.diagrams.net)). Versão em SVG: [diagramas/casos-de-uso.svg](diagramas/casos-de-uso.svg)
+Arquivo do draw.io: [diagramas/casos-de-uso.drawio.svg](diagramas/casos-de-uso.drawio.svg). O GitHub mostra o arquivo como imagem, e ele abre para edição no [app.diagrams.net](https://app.diagrams.net) (*Arquivo → Abrir*).
 
 ### Arquitetura (cliente, servidor Flask e armazenamento CSV)
 
